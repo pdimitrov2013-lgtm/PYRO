@@ -11,7 +11,7 @@ Original file is located at
 To import a library that's not in Colaboratory by default, you can use `!pip install` or `!apt-get install`.
 """
 
-!pip install matplotlib-venn
+
 
 import sys
 import json
