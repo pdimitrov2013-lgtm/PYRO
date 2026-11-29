@@ -9,6 +9,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Clean Colab commands
+        shell: python
+        run: |
+          with open("program.py", "r", encoding="utf-8") as f:
+              lines = f.readlines()
+          clean_lines = [line for line in lines if not line.lstrip().startswith(("!", "%"))]
+          with open("program.py", "w", encoding="utf-8") as f:
+              f.writelines(clean_lines)
       - name: Install dependencies
         run: |
           pip install numpy librosa pyserial PyQt6 pyinstaller
