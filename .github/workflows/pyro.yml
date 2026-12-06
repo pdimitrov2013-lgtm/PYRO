@@ -25,7 +25,7 @@ jobs:
           if (Test-Path requirements.txt) { pip install -r requirements.txt }
 
       - name: Създаване на EXE файла
-        run: pyinstaller --onefile main.py
+        run: pyinstaller --onefile 999.py
 
       - name: Запазване на готовия файл
         uses: actions/upload-artifact@v4
