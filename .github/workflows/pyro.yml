@@ -16,19 +16,20 @@ jobs:
       - name: Настройка на Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.12'
 
       - name: Инсталиране на зависимости и PyInstaller
         run: |
           python -m pip install --upgrade pip
           pip install pyinstaller
-          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          if (Test-Path requirements.txt) { pip install -r requirements.txt }
 
       - name: Създаване на EXE файла
-        run: pyinstaller --onefile pyro.py
+        run: pyinstaller --onefile main.py
 
       - name: Запазване на готовия файл
         uses: actions/upload-artifact@v4
         with:
           name: Gotov-EXE-File
           path: dist/*.exe
+
